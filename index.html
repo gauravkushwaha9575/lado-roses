@@ -1,237 +1,542 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meri Pyaari Lado</title>
+  <title>Meri Pyaari Lado 🌹</title>
+  <!-- Google Fonts: Great Vibes for romantic headings & Poppins for clean readable text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
+    :root {
+      --rose-deep: #b81d4f;
+      --rose-main: #e63973;
+      --rose-soft: #ff8fb1;
+      --pink-pastel: #ffd6e4;
+      --cream-warm: #fff5f8;
+      --text-dark: #4a1c2d;
+      --text-muted: #7a3e54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
       overflow-x: hidden;
-      font-family: "Poppins", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #ffdce8 0%, #f9bdd2 55%, #f5a9c5 100%);
-      color: #6b535e;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(135deg, #fff5f8 0%, #ffd6e4 42%, #ffb3cb 75%, #ffe3ec 100%);
+      background-size: 300% 300%;
+      animation: softGradient 14s ease infinite;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 20px;
       position: relative;
+      overflow: hidden;
     }
-    .fall-layer {
+
+    @keyframes softGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Ambient Falling Roses Layer */
+    #petals-container {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: 1;
     }
-    .item {
-      position: absolute;
+
+    .falling-item {
+      position: fixed;
       top: -60px;
-      animation: drift linear infinite;
       user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: fallDown linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(184, 29, 79, 0.18));
     }
-    @keyframes drift {
-      0% { transform: translateY(-60px) translateX(0) rotate(0deg); opacity: 0.96; }
-      50% { transform: translateY(52vh) translateX(18px) rotate(160deg); opacity: 0.96; }
-      100% { transform: translateY(112vh) translateX(-14px) rotate(340deg); opacity: 0.88; }
+
+    @keyframes fallDown {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--rot, 360deg)) scale(1.05);
+        opacity: 0;
+      }
     }
-    .card {
+
+    /* Explosion Confetti Layer (triggered on button click) */
+    #burst-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .burst-item {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: burstOut var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc, 1.2)) rotate(var(--rot, 240deg));
+        opacity: 0;
+      }
+    }
+
+    /* Main Glass Card */
+    .card-wrapper {
       position: relative;
-      z-index: 2;
+      z-index: 10;
       width: 100%;
       max-width: 440px;
-      background: rgba(255, 248, 251, 0.95);
-      border-radius: 30px;
-      padding: 36px 24px 32px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      padding: 36px 26px 32px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(176, 72, 114, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 20px 50px rgba(184, 29, 79, 0.16),
+        0 4px 16px rgba(230, 57, 115, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
-    .corner {
-      position: absolute;
-      font-size: 20px;
-      pointer-events: none;
-      opacity: 0.92;
-    }
-    .c-tl { top: 16px; left: 18px; }
-    .c-tr { top: 16px; right: 18px; }
-    .c-bl { bottom: 16px; left: 18px; }
-    .c-br { bottom: 16px; right: 18px; }
-    .strip {
+
+    /* Glowing Bouquet at Top */
+    .bouquet {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #f8e9ef;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 26px;
-      margin-bottom: 18px;
-      box-shadow: inset 0 0 0 1px rgba(226, 74, 125, 0.12);
-    }
-    .title-wrap {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 14px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 214, 228, 0.95) 0%, rgba(255, 245, 248, 0.2) 72%);
+      box-shadow: 0 0 32px rgba(230, 57, 115, 0.28);
+      animation: floatGentle 3.4s ease-in-out infinite;
     }
-    h1 {
-      font-family: "Alex Brush", cursive;
-      font-size: 52px;
+
+    .bouquet span {
+      font-size: 2.1rem;
+      line-height: 1;
+      margin: 0 -4px;
+      filter: drop-shadow(0 4px 6px rgba(184, 29, 79, 0.22));
+    }
+
+    .bouquet span.center-rose {
+      font-size: 3rem;
+      z-index: 2;
+      margin: 0 2px;
+      transform: translateY(-4px);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Headings & Copy */
+    h1.romantic-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 11vw, 3.6rem);
       font-weight: 400;
-      line-height: 1.05;
-      color: #c8285b;
+      color: var(--rose-deep);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(230, 57, 115, 0.16);
     }
-    .title-rose {
-      font-size: 36px;
-      transform: translateY(2px);
-    }
-    .sub {
-      font-size: 15px;
+
+    .subtitle {
+      font-size: 0.98rem;
       line-height: 1.65;
-      color: #6b5660;
-      margin-bottom: 26px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      padding: 0 6px;
     }
-    .buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+
+    /* Button Group */
+    .btn-group {
+      display: flex;
       gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    button {
+
+    .btn {
+      flex: 1 1 140px;
       border: none;
       border-radius: 999px;
-      padding: 15px 16px;
-      font-family: inherit;
-      font-size: 15px;
+      padding: 15px 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
     }
-    button:active { transform: scale(0.96); }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
     .btn-love {
-      background: linear-gradient(135deg, #e0215d, #c9184f);
+      background: linear-gradient(135deg, #ff5d8f 0%, #c9184a 100%);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(214, 31, 88, 0.32);
+      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.35);
     }
+
+    .btn-love:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(201, 24, 74, 0.45);
+    }
+
     .btn-hate {
-      background: #fbe7ef;
-      color: #c8285b;
-      border: 1.5px solid #f0b6ca;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffd1e1 100%);
+      color: var(--rose-deep);
+      border: 2px solid rgba(230, 57, 115, 0.32);
+      box-shadow: 0 8px 20px rgba(184, 29, 79, 0.14);
     }
-    .result {
+
+    .btn-hate:hover {
+      transform: translateY(-3px) scale(1.03);
+      filter: brightness(0.98);
+      box-shadow: 0 12px 24px rgba(184, 29, 79, 0.22);
+    }
+
+    /* Final Message Screens */
+    .screen {
       display: none;
-      animation: pop 0.4s ease;
+      opacity: 0;
+      transform: scale(0.92) translateY(14px);
     }
-    @keyframes pop {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
+
+    .screen.active {
+      display: block;
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .result-roses {
-      font-size: 36px;
+
+    @keyframes cardReveal {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .final-badge {
+      display: inline-block;
+      font-size: 3.1rem;
       margin-bottom: 10px;
+      animation: pulseHeart 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(230, 57, 115, 0.28));
     }
-    .result-text {
-      font-size: 16px;
-      line-height: 1.65;
-      color: #663649;
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    .final-message {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-dark);
+      background: rgba(255, 240, 245, 0.72);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin: 14px 0 24px;
+      border: 1px solid rgba(255, 179, 203, 0.65);
+    }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--rose-main);
       margin-bottom: 20px;
+      display: block;
     }
-    .btn-back {
-      background: #fbe7ef;
-      color: #c8285b;
-      border: 1.5px solid #f0b6ca;
+
+    .btn-replay {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(230, 57, 115, 0.35);
       padding: 11px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(184, 29, 79, 0.12);
+      transition: all 0.22s ease;
     }
-    @media (max-width: 400px) {
-      h1 { font-size: 44px; }
-      .buttons { grid-template-columns: 1fr; }
+
+    .btn-replay:hover {
+      background: var(--rose-main);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Decorative mini rose corner accents */
+    .corner-rose {
+      position: absolute;
+      font-size: 1.35rem;
+      opacity: 0.85;
+      pointer-events: none;
+      user-select: none;
+    }
+    .corner-tl { top: 14px; left: 16px; transform: rotate(-20deg); }
+    .corner-tr { top: 14px; right: 16px; transform: rotate(20deg); }
+    .corner-bl { bottom: 14px; left: 16px; transform: rotate(15deg); }
+    .corner-br { bottom: 14px; right: 16px; transform: rotate(-15deg); }
+
+    @media (max-width: 380px) {
+      .glass-card {
+        padding: 30px 18px 26px;
+        border-radius: 26px;
+      }
+      .btn {
+        width: 100%;
+        flex: 1 1 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="fall-layer" id="fallLayer"></div>
 
-  <main class="card">
-    <span class="corner c-tl">🌹</span>
-    <span class="corner c-tr">🌹</span>
-    <span class="corner c-bl">🌸</span>
-    <span class="corner c-br">🌸</span>
+  <!-- Continuously Falling Roses & Petals -->
+  <div id="petals-container" aria-hidden="true"></div>
 
-    <div id="askView">
-      <div class="strip">🌹🌷🌹💐🌹</div>
-      <div class="title-wrap">
-        <h1>Meri Pyaari Lado</h1>
-        <span class="title-rose">🌹</span>
+  <!-- Burst Confetti Layer on Click -->
+  <div id="burst-container" aria-hidden="true"></div>
+
+  <!-- Main Card -->
+  <main class="card-wrapper">
+    <section class="glass-card" id="main-card">
+      <span class="corner-rose corner-tl" aria-hidden="true">🌹</span>
+      <span class="corner-rose corner-tr" aria-hidden="true">🌹</span>
+      <span class="corner-rose corner-bl" aria-hidden="true">🌸</span>
+      <span class="corner-rose corner-br" aria-hidden="true">🌸</span>
+
+      <!-- Screen 1: Greeting & Buttons -->
+      <div id="screen-start" class="screen active">
+        <div class="bouquet" aria-hidden="true">
+          <span>🌹</span>
+          <span>🌷</span>
+          <span class="center-rose">🌹</span>
+          <span>💐</span>
+          <span>🌹</span>
+        </div>
+
+        <h1 class="romantic-title">Meri Pyaari Lado 🌹</h1>
+        <p class="subtitle">
+          Tumhare liye dher saare roses aur ek chhota sa sawaal...<br />
+          Dil se batana, koi pressure nahi hai! 😊
+        </p>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-love" id="btn-love">
+            I Love You ❤️
+          </button>
+          <button type="button" class="btn btn-hate" id="btn-hate">
+            I Hate You 😜
+          </button>
+        </div>
       </div>
-      <p class="sub">
-        Tumhare liye dher saare roses aur ek chhota sa sawaal...<br />
-        Dil se batana, koi pressure nahi hai! 😊
-      </p>
-      <div class="buttons">
-        <button class="btn-love" onclick="showLove('love')">I Love You ❤️</button>
-        <button class="btn-hate" onclick="showLove('hate')">I Hate You 😜</button>
-      </div>
-    </div>
 
-    <div class="result" id="resultView">
-      <div class="result-roses">🌹💖🌹💐🌹</div>
-      <p class="result-text" id="resultText"></p>
-      <button class="btn-back" onclick="resetView()">Phir se dekho</button>
-    </div>
+      <!-- Screen 2: Outcome for "I Love You" -->
+      <div id="screen-love" class="screen">
+        <div class="final-badge" aria-hidden="true">💖</div>
+        <h1 class="romantic-title">Mujhe Pata Tha! ❤️</h1>
+        <p class="final-message">
+          Tumhari yeh smile aur pyaar mere liye sab kuchh hai. Hamesha khush raho, bina kisi tension aur pressure ke—bas aise hi mere saath rehna.
+          <br /><br />
+          <strong>I love you so much, Lado! 🌹🫂💖</strong>
+        </p>
+        <span class="signature">Hamesha tumhara 💕</span>
+        <button type="button" class="btn-replay" data-replay>
+          Phir se dekho 🌹
+        </button>
+      </div>
+
+      <!-- Screen 3: Outcome for "I Hate You" -->
+      <div id="screen-hate" class="screen">
+        <div class="final-badge" aria-hidden="true">😘</div>
+        <h1 class="romantic-title">Jhooth Mat Bolo!</h1>
+        <p class="final-message">
+          Tum jitna bhi 'I hate you' bol lo, mera pyaar toh phir bhi tumhare liye double hi rahega! 😘🌹
+          <br /><br />
+          Chhodo gussa, ab ek pyari si smile de do.
+          <br />
+          <strong>I love you so much, meri Lado! ❤️🫂</strong>
+        </p>
+        <span class="signature">Sirf tumhare liye 🌹</span>
+        <button type="button" class="btn-replay" data-replay>
+          Phir se dekho 🌹
+        </button>
+      </div>
+    </section>
   </main>
 
   <script>
-    const fallLayer = document.getElementById("fallLayer");
-    const icons = ["🌹", "🌸", "🌷", "🩷", "💐"];
+    (function () {
+      const petalsContainer = document.getElementById('petals-container');
+      const burstContainer = document.getElementById('burst-container');
 
-    for (let i = 0; i < 34; i++) {
-      const el = document.createElement("div");
-      el.className = "item";
-      el.textContent = icons[i % icons.length];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (18 + Math.random() * 16) + "px";
-      el.style.animationDuration = (6 + Math.random() * 6) + "s";
-      el.style.animationDelay = (-Math.random() * 10) + "s";
-      fallLayer.appendChild(el);
-    }
+      const screenStart = document.getElementById('screen-start');
+      const screenLove = document.getElementById('screen-love');
+      const screenHate = document.getElementById('screen-hate');
 
-    function showLove(choice) {
-      document.getElementById("askView").style.display = "none";
-      const text = document.getElementById("resultText");
+      const btnLove = document.getElementById('btn-love');
+      const btnHate = document.getElementById('btn-hate');
+      const replayButtons = document.querySelectorAll('[data-replay]');
 
-      if (choice === "hate") {
-        text.innerHTML = "Chahe tum <b>I Hate You</b> bolo ya kuchh bhi, mera pyaar toh sirf tumhare liye hi hai. Koi pressure nahi, bas dher saara pyaar! ❤️🌹";
-      } else {
-        text.innerHTML = "Mujhe pata tha! Tumhare liye dher saare roses aur mera bahut saara pyaar, Lado! ❤️🌹";
+      // Ambient falling emojis
+      let currentAmbientSet = ['🌹', '🌹', '🌹', '🌸', '🥀', '💗'];
+
+      function createFallingItem(customSet) {
+        const set = customSet || currentAmbientSet;
+        const el = document.createElement('span');
+        el.className = 'falling-item';
+        el.textContent = set[Math.floor(Math.random() * set.length)];
+
+        const startX = Math.random() * 100; // vw
+        const size = 16 + Math.random() * 22; // px
+        const duration = 5.5 + Math.random() * 5.5; // s
+        const drift = (Math.random() - 0.5) * 140; // px
+        const rotation = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 280);
+
+        el.style.left = startX + 'vw';
+        el.style.fontSize = size + 'px';
+        el.style.animationDuration = duration + 's';
+        el.style.setProperty('--drift', drift + 'px');
+        el.style.setProperty('--rot', rotation + 'deg');
+
+        petalsContainer.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, duration * 1000 + 200);
       }
 
-      document.getElementById("resultView").style.display = "block";
-      burst();
-    }
-
-    function burst() {
-      for (let i = 0; i < 22; i++) {
-        const el = document.createElement("div");
-        el.className = "item";
-        el.textContent = i % 2 === 0 ? "🌹" : "🩷";
-        el.style.left = Math.random() * 100 + "vw";
-        el.style.fontSize = (20 + Math.random() * 16) + "px";
-        el.style.animationDuration = (2.8 + Math.random() * 2.2) + "s";
-        el.style.animationDelay = "0s";
-        fallLayer.appendChild(el);
-        setTimeout(() => el.remove(), 5200);
+      // Initial lush shower of roses right as the page opens
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => createFallingItem(), i * 110);
       }
-    }
 
-    function resetView() {
-      document.getElementById("resultView").style.display = "none";
-      document.getElementById("askView").style.display = "block";
-    }
+      // Continuous gentle shower
+      setInterval(() => createFallingItem(), 380);
+
+      // Burst explosion effect from center of screen
+      function triggerBurst(emojis, count = 38) {
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-item';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 90 + Math.random() * (Math.min(window.innerWidth, 420) * 0.72);
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance - 30;
+          const size = 20 + Math.random() * 22;
+          const dur = 1.1 + Math.random() * 0.9;
+          const rot = (Math.random() - 0.5) * 420;
+          const sc = 0.9 + Math.random() * 0.7;
+
+          el.style.fontSize = size + 'px';
+          el.style.setProperty('--tx', tx + 'px');
+          el.style.setProperty('--ty', ty + 'px');
+          el.style.setProperty('--dur', dur + 's');
+          el.style.setProperty('--rot', rot + 'deg');
+          el.style.setProperty('--sc', sc);
+
+          burstContainer.appendChild(el);
+
+          setTimeout(() => el.remove(), dur * 1000 + 100);
+        }
+      }
+
+      function showScreen(target) {
+        [screenStart, screenLove, screenHate].forEach((s) => {
+          s.classList.remove('active');
+        });
+        // Small reflow to cleanly restart reveal animation
+        void target.offsetWidth;
+        target.classList.add('active');
+      }
+
+      // Extra falling roses shower helper
+      function extraShower(emojis, amount = 18) {
+        for (let i = 0; i < amount; i++) {
+          setTimeout(() => createFallingItem(emojis), i * 80);
+        }
+      }
+
+      btnLove.addEventListener('click', () => {
+        currentAmbientSet = ['🌹', '❤️', '💖', '🌹', '💕', '🫂'];
+        triggerBurst(['❤️', '💖', '🌹', '💕', '💗'], 42);
+        extraShower(currentAmbientSet, 20);
+        showScreen(screenLove);
+      });
+
+      btnHate.addEventListener('click', () => {
+        currentAmbientSet = ['🌹', '😘', '❤️', '😊', '🌹', '💖'];
+        triggerBurst(['😘', '🌹', '❤️', '😜', '💖', '🥰'], 42);
+        extraShower(currentAmbientSet, 20);
+        showScreen(screenHate);
+      });
+
+      replayButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentAmbientSet = ['🌹', '🌹', '🌹', '🌸', '🥀', '💗'];
+          extraShower(currentAmbientSet, 12);
+          showScreen(screenStart);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
+```
